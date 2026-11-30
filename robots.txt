@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://zaymozay-sys.github.io/vorobev-portfolio/sitemap.xml
