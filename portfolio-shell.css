@@ -52,3 +52,23 @@
 .portfolio-top[hidden]{display:none}
 }
 @media(max-width:350px){.portfolio-header .shell-brand{font-size:17px}.portfolio-header .shell-brand small{font-size:8px}.portfolio-header .shell-controls{gap:4px}.portfolio-header .shell-lang,.portfolio-header .shell-menu{padding:6px}}
+
+
+/* Shared editorial UI: controls and heading rhythm across both languages. */
+.portfolio-inner>main.wrap>.hero>p,.portfolio-inner>main.wrap>.intro>p{max-width:68ch}
+.portfolio-inner .tools{align-items:flex-end;gap:12px}
+.portfolio-inner .tools .filter-label,.portfolio-inner .award-filter{font:13px/1.4 Arial,sans-serif;color:#53636a;gap:5px}
+.portfolio-inner .tools input,.portfolio-inner .tools select,.portfolio-inner .award-filter select{box-sizing:border-box;min-height:48px;border:1px solid #bdcbcb;border-radius:4px;background:#fff;color:#1c2b35;font:inherit;padding:10px 12px}
+.portfolio-inner .tools input::placeholder{color:#64737b;opacity:1}
+.portfolio-inner .diploma-view button{min-height:42px;border-radius:4px;font:13px/1.4 Arial,sans-serif}
+.portfolio-inner .view-switch button{min-height:36px}
+.portfolio-inner main .more,main#top .button,.portfolio-inner main .button{border-radius:4px}
+main#top .contact-form input,main#top .contact-form textarea{border-radius:4px}
+main#top .contact-form input{min-height:48px}
+main#top .contact-form button{min-height:44px}
+.portfolio-inner main :is(a,button,input,select,textarea,summary):focus-visible,main#top :is(a,button,input,select,textarea,summary):focus-visible{outline:2px solid #7196a8;outline-offset:3px}
+@media(max-width:600px){
+.portfolio-inner .tools{gap:10px}
+.portfolio-inner .tools>*,.portfolio-inner .tools input,.portfolio-inner .tools select{width:100%;min-width:0;max-width:100%}
+.portfolio-inner .diploma-view button,.portfolio-inner .view-switch button{min-height:44px}
+}
