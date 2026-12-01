@@ -90,7 +90,7 @@ main#top>.wrap>.hero .eyebrow::before{content:"";width:26px;height:1px;backgroun
 main#top>.wrap>.hero h1{
   font-size:clamp(48px,6.5vw,92px);
   line-height:1.04;letter-spacing:-.045em;margin:18px 0 22px;
-  overflow-wrap:anywhere;
+  overflow-wrap:normal;word-break:normal;
 }
 main#top>.wrap>.hero h1 em{color:#526e7e}
 main#top>.wrap>.hero .lead{font-size:clamp(17px,1.6vw,20px);line-height:1.7;max-width:50ch;margin:0;color:#435861}
@@ -120,14 +120,12 @@ main#top>.wrap>.portfolio-stats>div{
 main#top>.wrap>.portfolio-stats>div>strong{
   font:normal clamp(28px,3vw,38px)/1.15 Georgia,serif;
   letter-spacing:-.025em;color:#243742;
-  font-variant-numeric:lining-nums tabular-nums;overflow-wrap:anywhere;
+  font-variant-numeric:lining-nums tabular-nums;white-space:nowrap;overflow-wrap:normal;word-break:normal;
 }
 main#top>.wrap>.portfolio-stats>div>span{
-  display:block;margin-top:8px;font:13px/1.45 Arial,sans-serif;color:#53636a;overflow-wrap:anywhere;
+  display:block;margin-top:8px;font:13px/1.45 Arial,sans-serif;color:#53636a;overflow-wrap:normal;word-break:normal;
 }
-@media(min-width:1200px){
-  main#top>.wrap>.portfolio-stats{grid-template-columns:repeat(6,minmax(0,1fr))}
-}
+
 @media(hover:hover) and (prefers-reduced-motion:no-preference){
   main#top>.wrap>.hero .actions .button{transition:background-color .18s,color .18s,border-color .18s}
   main#top>.wrap>.hero .actions .button:not(.outline):hover{background:#315e69;border-color:#315e69}
@@ -148,4 +146,13 @@ main#top>.wrap>.portfolio-stats>div>span{
 @media(max-width:360px){
   main#top>.wrap>.hero .actions .button{width:100%}
   main#top>.wrap>.hero h1{font-size:clamp(37px,12vw,43px)}
+}
+
+/* Preserve brand spelling at narrow widths; never split a name or number. */
+@media(max-width:600px){
+  main#top>.wrap>.portfolio-stats>div:first-child>strong{font-size:clamp(20px,5.5vw,30px);white-space:nowrap}
+}
+@media(max-width:360px){
+  main#top>.wrap>.portfolio-stats{grid-template-columns:minmax(0,1fr)}
+  main#top>.wrap>.portfolio-stats>div{min-height:0;padding:15px 16px}
 }
