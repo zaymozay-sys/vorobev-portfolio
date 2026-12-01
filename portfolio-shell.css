@@ -156,3 +156,80 @@ main#top>.wrap>.portfolio-stats>div>span{
   main#top>.wrap>.portfolio-stats{grid-template-columns:minmax(0,1fr)}
   main#top>.wrap>.portfolio-stats>div{min-height:0;padding:15px 16px}
 }
+
+/* Homepage editorial revision — independent of internal page templates. */
+main#top { --ink:#20333e; --muted:#50636c; --blue:#426778; --line:#d8e1e3; }
+main#top > .wrap { padding-inline:clamp(16px,5%,76px); }
+main#top > section > .wrap { padding-inline:clamp(16px,5%,76px); }
+main#top > section { padding-block:clamp(48px,6vw,88px); }
+main#top > section .section-head { gap:24px; margin-bottom:clamp(24px,3.5vw,42px); }
+main#top > section .section-head h2, main#top #about h2 { font-size:clamp(32px,4.2vw,52px); line-height:1.13; letter-spacing:-.035em; max-width:24ch; }
+main#top > section .section-head > p { font-size:16px; color:var(--muted); line-height:1.65; }
+main#top .eyebrow { font-size:12px; letter-spacing:.13em; line-height:1.5; color:var(--blue); }
+main#top > .wrap > .hero { padding-block:clamp(48px,7vw,94px) clamp(32px,4.6vw,62px); gap:clamp(28px,6vw,84px); }
+main#top > .wrap > .hero .hero-art { max-width:400px; box-shadow:12px 12px 0 #dce6e6; border-radius:3px; }
+main#top > .wrap > .hero h1 { font-size:clamp(48px,7vw,98px); }
+main#top > .wrap > .portfolio-stats { margin-bottom:clamp(26px,4vw,52px); border-top-color:#426778; }
+main#top > .wrap > .portfolio-stats > div { background:#fff; min-height:104px; }
+main#top > .wrap > .portfolio-stats > div > strong { color:#284857; }
+main#top > .wrap > .portfolio-stats > div > span { color:#4f636d; font-size:14px; }
+main#top #about { background:#eef3f3; }
+main#top #about .about { grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr); gap:clamp(30px,6vw,84px); align-items:start; }
+main#top #about .about p { font-size:16px; line-height:1.75; color:#435861; }
+main#top #about .about p:first-child { font:normal clamp(21px,2.1vw,26px)/1.52 Georgia,serif; color:var(--ink); }
+main#top #about .profile-links { margin-top:30px; gap:10px 18px; align-items:center; }
+main#top #about .profile-links a { border-bottom:1px solid #8aa3ad; padding-block:4px; }
+main#top #publications .grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:20px; align-items:stretch; }
+main#top #publications .card { display:flex; flex-direction:column; min-width:0; padding:clamp(22px,3vw,34px); border:1px solid var(--line); border-top:3px solid #6b8b99; border-radius:5px; background:#f7f9fa; }
+main#top #publications .card h3 { margin:0 0 14px; font-size:clamp(24px,2.7vw,32px); }
+main#top #publications .card p { line-height:1.65; margin-bottom:22px; font-size:16px; }
+main#top #publications .card .textlink { margin-top:auto; align-self:flex-start; }
+main#top #publications .featured-media { align-items:center; padding-top:18px; border-top:1px solid var(--line); margin-top:26px; gap:8px 18px; }
+main#top #publications .featured-media a { color:#375c6d; }
+main#top #work .grid { grid-template-columns:repeat(3,minmax(0,1fr)); }
+main#top #work .card { border:1px solid var(--line); border-top:3px solid #6b8b99; border-radius:5px; }
+main#top #work .card h3 { font-size:clamp(23px,2.4vw,28px); min-height:0; }
+main#top #work .card .number { font:600 12px/1.5 Arial,sans-serif; color:#516b77; }
+main#top #work .work-visual { border-radius:3px; }
+main#top #inventions { background:#eaf0f2; }
+main#top #inventions .innovation-card, main#top #recognition .achievement, main#top #books .book { border-top:3px solid #6b8b99; border-radius:5px; }
+main#top #recognition { background:#fff; }
+main#top #recognition .achievement { background:#f8fafb; }
+main#top #recognition .evidence-cta { padding:0; margin:24px 0 0; }
+main#top #recognition .evidence-cta a, main#top #gallery > .wrap > .textlink { display:inline-flex; align-items:center; min-height:46px; padding:10px 18px; border:1px solid #7896a1; border-radius:4px; font-weight:600; color:#284857; }
+main#top #books { background:#eef3f3; }
+main#top #books .book { background:white; }
+main#top #books .library-list-panel { background:white; }
+main#top #gallery .gallery-preview { gap:clamp(8px,1.5vw,20px); }
+main#top #gallery .gallery-preview-item { height:clamp(180px,24vw,330px); border-radius:3px; background:#edf1f2; }
+main#top #gallery .gallery-preview-item img { width:100%; height:100%; object-fit:contain; }
+main#top #press { background:#eef3f3; }
+main#top #press .press-links { margin-top:0; }
+main#top #contact .section-head { align-items:flex-start; margin:0; }
+main#top #contact .section-head h2 { color:#fff; }
+main#top #contact .section-head>div { width:min(100%,580px); }
+main#top #contact .contact-form { width:100%; }
+main#top #contact .contact-form label { font-size:14px; }
+main#top .textlink { font-weight:600; color:#375c6d; text-decoration:underline; text-underline-offset:4px; text-decoration-thickness:1px; }
+main#top .textlink:hover { color:#20333e; }
+main#top .button { min-height:44px; line-height:1.4; }
+@media(max-width:800px) {
+  main#top > .wrap > .hero { padding-top:42px; gap:28px; }
+  main#top > .wrap > .hero h1 { font-size:clamp(43px,9vw,68px); }
+  main#top > .wrap > .hero .hero-art { width:min(100%,350px); box-shadow:7px 7px 0 #dce6e6; }
+  main#top #about .about, main#top #work .grid { grid-template-columns:minmax(0,1fr); gap:20px; }
+  main#top > section .section-head p { margin-top:12px; }
+  main#top #work .card .work-visual { height:220px; }
+}
+@media(max-width:600px) {
+  main#top #publications .grid { grid-template-columns:minmax(0,1fr); gap:14px; }
+  main#top > .wrap > .portfolio-stats > div > span { font-size:13px; }
+  main#top #gallery .gallery-preview { grid-template-columns:minmax(0,1fr); }
+  main#top #gallery .gallery-preview-item { height:auto; min-height:180px; aspect-ratio:4/3; }
+  main#top #contact .section-head > .button { margin-top:12px; }
+  main#top #recognition .evidence-cta a, main#top #gallery > .wrap > .textlink { max-width:100%; }
+}
+@media(max-width:360px) {
+  main#top > .wrap > .hero h1 { font-size:clamp(37px,12vw,43px); }
+  main#top > .wrap > .hero .hero-art { width:calc(100% - 8px); }
+}
