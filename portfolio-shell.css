@@ -22,7 +22,13 @@
 .portfolio-footer .shell-footer-nav a,.portfolio-footer .shell-bottom a{display:inline-flex;align-items:center;min-height:32px;font-size:13px;line-height:1.4;color:#25363b;text-decoration:none}
 .portfolio-footer a:hover{text-decoration:underline}
 .portfolio-footer .shell-bottom{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 20px;border-top:1px solid #d5dcde;margin-top:20px;padding-top:14px;color:#64737b;font-size:12px}
-.portfolio-top{display:none}
+.portfolio-top{position:fixed;display:grid;place-items:center;right:calc(24px + env(safe-area-inset-right,0px));bottom:calc(24px + env(safe-area-inset-bottom,0px));width:48px;height:48px;padding:0;border:1px solid #fff8;border-radius:50%;background:#234f59;color:#fff!important;box-shadow:0 4px 18px #152e3530;font:400 25px/1 Arial,sans-serif;text-decoration:none!important;z-index:40;transition:background .18s ease,transform .18s ease;touch-action:manipulation}
+.portfolio-top[hidden]{display:none!important}
+.portfolio-top svg{display:block;width:22px;height:22px;pointer-events:none}
+@media(hover:hover){.portfolio-top:hover{background:#183b44;transform:translateY(-2px)}}
+.portfolio-top:active{transform:scale(.96)}
+@media(max-width:760px){.portfolio-top{right:calc(14px + env(safe-area-inset-right,0px));bottom:calc(14px + env(safe-area-inset-bottom,0px));width:44px;height:44px}}
+@media(prefers-reduced-motion:reduce){.portfolio-top{transition:none}html{scroll-behavior:auto!important}}
 .portfolio-inner>main.wrap{padding-bottom:44px}
 .portfolio-inner>main.wrap>.hero,.portfolio-inner>main.wrap>.intro{padding-top:44px}
 .portfolio-inner>main.wrap h1{font:normal clamp(36px,5.5vw,60px)/1.12 Georgia,serif;letter-spacing:-.025em;margin:10px 0 16px;overflow-wrap:anywhere}
@@ -48,8 +54,7 @@
 .portfolio-footer .shell-bottom{align-items:flex-start;flex-direction:column;gap:4px}
 .portfolio-inner>main.wrap>.hero,.portfolio-inner>main.wrap>.intro{padding-top:30px}
 .portfolio-inner>main.wrap{padding-bottom:28px}
-.portfolio-top{position:fixed;display:flex;align-items:center;justify-content:center;right:14px;bottom:max(14px,env(safe-area-inset-bottom));min-height:44px;min-width:44px;border-radius:999px;background:#234f59;color:#fff!important;box-shadow:0 3px 16px #0003;font:600 13px/1.2 Arial,sans-serif;text-decoration:none;z-index:40;padding:10px 14px}
-.portfolio-top[hidden]{display:none}
+
 }
 @media(max-width:350px){.portfolio-header .shell-brand{font-size:17px}.portfolio-header .shell-brand small{font-size:8px}.portfolio-header .shell-controls{gap:4px}.portfolio-header .shell-lang,.portfolio-header .shell-menu{padding:6px}}
 
