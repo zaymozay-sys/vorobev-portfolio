@@ -233,3 +233,60 @@ main#top .button { min-height:44px; line-height:1.4; }
   main#top > .wrap > .hero h1 { font-size:clamp(37px,12vw,43px); }
   main#top > .wrap > .hero .hero-art { width:calc(100% - 8px); }
 }
+
+/* Invention and application: two distinct, connected editorial features. */
+main#top #inventions .innovation-grid{grid-template-columns:minmax(0,1fr);gap:20px}
+main#top #inventions .innovation-card{padding:clamp(20px,3vw,36px);border-top:3px solid #6b8b99}
+main#top #inventions .innovation-kicker{font-size:13px;letter-spacing:.08em;color:#426778}
+main#top #inventions .innovation-card h3{font-size:clamp(24px,2.9vw,34px);line-height:1.2;margin:10px 0 16px}
+main#top #inventions .innovation-card p{font-size:16px;color:#435861}
+main#top #inventions .patent-card{display:grid;grid-template-columns:minmax(150px,250px) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:start}
+main#top #inventions .patent-visual{min-width:0;padding:14px;background:#f1f5f5;border-radius:4px}
+main#top #inventions .patent-preview-link{width:100%;margin:0 auto;box-shadow:0 4px 14px #20333e14;cursor:zoom-in}
+main#top #inventions .patent-preview-link img{max-width:100%;width:100%;max-height:330px;object-fit:contain;margin:0}
+main#top #inventions .patent-preview-caption{font-size:13px;line-height:1.5;margin-top:8px}
+main#top #inventions .patent-content{min-width:0}
+main#top #inventions .patent-details{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 20px;margin:20px 0;padding:16px;background:#eef3f3;border-radius:4px}
+main#top #inventions .patent-details>div:last-child{grid-column:1/-1}
+main#top #inventions .patent-details dt{font-size:12px;color:#526e7e;margin-bottom:4px}
+main#top #inventions .patent-details dd{font-size:16px;line-height:1.45;color:#20333e}
+main#top #inventions .application-card{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(20px,4vw,48px);align-items:start}
+main#top #inventions .app-brand{margin:12px 0 18px;gap:16px}
+main#top #inventions .app-brand img{width:80px;height:80px;margin:0}
+main#top #inventions .app-brand h3{font-size:clamp(30px,4vw,42px);margin:0}
+main#top #inventions .app-brand p{font-size:14px;margin:3px 0}
+main#top #inventions .app-content{min-width:0}
+main#top #inventions .innovation-features{display:grid;gap:9px;margin:18px 0 0;padding:0;list-style:none;font-size:15px;line-height:1.55}
+main#top #inventions .innovation-features li{display:flex;gap:10px;margin:0;align-items:baseline;padding:0 0 9px;border-bottom:1px solid #d8e1e3}
+main#top #inventions .innovation-features li::before{content:"✓";color:#426778;font-weight:bold;flex:none}
+main#top #inventions .app-screen-panel{max-width:100%;justify-self:stretch;min-width:0;padding:clamp(14px,2vw,24px);background:#eef3f3;border-radius:5px}
+main#top #inventions .app-screen-panel h4{font:normal 22px/1.25 Georgia,serif;margin:0 0 14px;color:#20333e}
+main#top #inventions .app-screens{gap:14px;align-items:start}
+main#top #inventions .app-screens a{background:#f9fafb;border:1px solid #d8e1e3;border-radius:4px;padding:8px}
+main#top #inventions .app-screens img{width:100%;max-height:310px;margin:0;object-fit:contain}
+main#top #inventions .app-screens figcaption{font-size:13px;line-height:1.4;margin-top:8px}
+main#top #inventions .app-screen-note{font-size:12px!important;margin:12px 0 0!important}
+main#top #inventions .innovation-links{margin-top:0;padding-top:18px;gap:8px 12px}
+main#top #inventions .innovation-links a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:9px 13px;border-radius:4px;font-size:14px}
+main#top #inventions .innovation-links .textlink{border:1px solid #9eb2b9;text-decoration:none}
+main#top #inventions .innovation-links .textlink:hover{background:#eef3f3}
+main#top #inventions .invention-media{padding:24px 0 0;margin-top:28px}
+main#top #inventions .invention-media h3{font-size:clamp(24px,3vw,32px);margin-bottom:16px}
+main#top #inventions .invention-media-grid{gap:16px}
+main#top #inventions .invention-media-grid a{grid-template-columns:minmax(100px,150px) minmax(0,1fr);gap:16px;padding:14px;align-items:center}
+main#top #inventions .invention-media-grid img{margin:0;max-width:none;object-fit:contain}
+main#top #inventions .invention-media-grid small{font-size:12px;line-height:1.5}
+main#top #inventions .invention-media-grid strong{font-size:16px;line-height:1.45;font-weight:600}
+@media(max-width:760px){
+ main#top #inventions .patent-card,main#top #inventions .application-card{grid-template-columns:minmax(0,1fr);gap:20px}
+ main#top #inventions .patent-visual{width:min(100%,250px);justify-self:center}
+ main#top #inventions .patent-details{grid-template-columns:minmax(0,1fr);gap:12px}
+ main#top #inventions .invention-media-grid a{grid-template-columns:100px minmax(0,1fr);gap:12px}
+ main#top #inventions .invention-media-grid strong{font-size:14px}
+}
+@media(max-width:380px){
+ main#top #inventions .innovation-links a{width:100%}
+ main#top #inventions .app-screens{gap:8px}
+ main#top #inventions .app-screens a{padding:4px}
+ main#top #inventions .invention-media-grid a{grid-template-columns:80px minmax(0,1fr)}
+}
