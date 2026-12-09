@@ -17,7 +17,7 @@ class Page(HTMLParser):
             raise ValueError("Unexpected form")
         if a.get("id"):
             self.ids.add(a["id"])
-        self.links.extend(a[k] for k in ("href","src","poster") if a.get(k))
+        self.links.extend(a[k] for k in ("href","src","poster","data-photo","data-screenshot","data-original","data-src") if a.get(k))
         if tag == "script" and a.get("type") == "application/ld+json":
             self.parts = []
     def handle_data(self, data):
@@ -29,7 +29,7 @@ class Page(HTMLParser):
             self.parts = None
 def main():
     p = argparse.ArgumentParser()
-    p.add_argument("--domain", required=True)
+    p.add_argument("--domain", default="asvorobev.ru", help="Permanent hostname")
     p.add_argument("--output", required=True, type=Path)
     p.add_argument("--email-ready", action="store_true")
     a = p.parse_args()
