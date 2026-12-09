@@ -8,7 +8,7 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - name: Build inactive email release
@@ -19,6 +19,27 @@ jobs:
         run: |
           python3 deploy/prepare.py --email-ready --output "$RUNNER_TEMP/asvorobev-email-test"
           python3 deploy/verify.py "$RUNNER_TEMP/asvorobev-email-test" --email-ready
+      - name: Install browser test tools
+        run: |
+          python3 -m pip install playwright==1.56.0
+          python3 -m playwright install --with-deps chromium firefox
+      - name: Test local release in Chromium and Firefox
+        run: python3 deploy/browser_audit.py "$RUNNER_TEMP/asvorobev-release" "$RUNNER_TEMP/browser-audit"
+      - name: Install Nginx and verify server configuration
+        run: |
+          if ! command -v nginx >/dev/null; then
+            sudo apt-get update
+            sudo apt-get install -y nginx
+          fi
+          python3 deploy/nginx_audit.py "$RUNNER_TEMP/asvorobev-release"
+      - name: Save browser audit report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: browser-audit
+          path: ${{ runner.temp }}/browser-audit/
+          if-no-files-found: warn
+          retention-days: 14
       - uses: actions/upload-artifact@v4
         with:
           name: asvorobev-ru-static-site
