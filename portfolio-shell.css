@@ -68,9 +68,6 @@
 .portfolio-inner .diploma-view button{min-height:42px;border-radius:4px;font:13px/1.4 Arial,sans-serif}
 .portfolio-inner .view-switch button{min-height:36px}
 .portfolio-inner main .more,main#top .button,.portfolio-inner main .button{border-radius:4px}
-main#top .contact-form input,main#top .contact-form textarea{border-radius:4px}
-main#top .contact-form input{min-height:48px}
-main#top .contact-form button{min-height:44px}
 .portfolio-inner main :is(a,button,input,select,textarea,summary):focus-visible,main#top :is(a,button,input,select,textarea,summary):focus-visible{outline:2px solid #7196a8;outline-offset:3px}
 @media(max-width:600px){
 .portfolio-inner .tools{gap:10px}
@@ -213,8 +210,6 @@ main#top #press .press-links { margin-top:0; }
 main#top #contact .section-head { align-items:flex-start; margin:0; }
 main#top #contact .section-head h2 { color:#fff; }
 main#top #contact .section-head>div { width:min(100%,580px); }
-main#top #contact .contact-form { width:100%; }
-main#top #contact .contact-form label { font-size:14px; }
 main#top .textlink { font-weight:600; color:#375c6d; text-decoration:underline; text-underline-offset:4px; text-decoration-thickness:1px; }
 main#top .textlink:hover { color:#20333e; }
 main#top .button { min-height:44px; line-height:1.4; }
