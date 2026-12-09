@@ -1,0 +1,27 @@
+name: Validate asvorobev.ru release
+on:
+  push:
+    branches: ['deploy/asvorobev-ru']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build inactive email release
+        run: |
+          python3 deploy/prepare.py --output "$RUNNER_TEMP/asvorobev-release"
+          python3 deploy/verify.py "$RUNNER_TEMP/asvorobev-release"
+      - name: Test activated email variant
+        run: |
+          python3 deploy/prepare.py --email-ready --output "$RUNNER_TEMP/asvorobev-email-test"
+          python3 deploy/verify.py "$RUNNER_TEMP/asvorobev-email-test" --email-ready
+      - uses: actions/upload-artifact@v4
+        with:
+          name: asvorobev-ru-static-site
+          path: ${{ runner.temp }}/asvorobev-release/
+          if-no-files-found: error
+          retention-days: 14
