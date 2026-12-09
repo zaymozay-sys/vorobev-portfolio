@@ -7,11 +7,12 @@ permissions:
   contents: read
 jobs:
   build:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - name: Build inactive email release
+        id: release
         run: |
           python3 deploy/prepare.py --output "$RUNNER_TEMP/asvorobev-release"
           python3 deploy/verify.py "$RUNNER_TEMP/asvorobev-release"
@@ -26,6 +27,7 @@ jobs:
       - name: Test local release in Chromium and Firefox
         run: python3 deploy/browser_audit.py "$RUNNER_TEMP/asvorobev-release" "$RUNNER_TEMP/browser-audit"
       - name: Install Nginx and verify server configuration
+        if: always() && steps.release.outcome == 'success'
         run: |
           if ! command -v nginx >/dev/null; then
             sudo apt-get update
