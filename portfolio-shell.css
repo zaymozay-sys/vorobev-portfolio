@@ -445,3 +445,23 @@ main#top #work .work-photo-fan .fan-left{left:12%;transform:translateY(-50%) rot
 main#top #work .work-photo-fan .fan-right{right:12%;transform:translateY(-50%) rotate(12deg)}
 main#top #work .work-photo-fan .fan-center{left:50%;height:83%;width:34%;transform:translate(-50%,-50%);z-index:1}
 @media(max-width:800px){main#top #work .card .work-visual{height:auto;min-height:0;aspect-ratio:16/10}main#top #work .grid{grid-template-columns:minmax(0,1fr)}main#top #work .work-visual{max-height:350px}main#top #work .work-photo-fan img{width:min(33%,180px)}main#top #work .work-photo-fan .fan-center{width:min(34%,185px)}}
+
+
+/* Compact desktop header: one horizontal navigation row, shared by RU/EN. */
+@media (min-width:1280px){
+  .portfolio-header .portfolio-shell-wrap{max-width:1640px;padding:0 clamp(16px,1.8vw,32px);display:grid;grid-template-columns:max-content minmax(0,1fr) max-content;align-items:center;gap:12px;min-height:66px}
+  .portfolio-header .shell-top{display:contents}
+  .portfolio-header .shell-brand{grid-column:1;grid-row:1;font-size:20px;white-space:nowrap}
+  .portfolio-header .shell-brand small{font-size:9px;letter-spacing:.11em;margin-top:3px}
+  .portfolio-header .shell-controls{grid-column:3;grid-row:1}
+  .portfolio-header .shell-nav{grid-column:2;grid-row:1;display:flex;flex-wrap:nowrap;justify-content:center;gap:clamp(5px,.65vw,12px);border:0;padding:0;min-width:0}
+  .portfolio-header .shell-nav a{font-size:13px;white-space:nowrap;padding:4px 1px;min-height:42px;flex:none}
+  .portfolio-header .shell-lang{min-height:40px;padding:7px 9px;font-size:12px}
+}
+@media (min-width:901px) and (max-width:1279px){
+  .portfolio-header .shell-top{min-height:64px;padding:9px 0}
+  .portfolio-header[data-ready] .shell-menu{display:inline-flex}
+  .portfolio-header[data-ready] .shell-nav:not(.is-open){display:none}
+  .portfolio-header .shell-nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px 12px;padding:8px 0 12px}
+  .portfolio-header .shell-nav a{min-height:44px;padding:8px 10px}
+}
