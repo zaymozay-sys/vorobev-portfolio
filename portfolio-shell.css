@@ -518,3 +518,15 @@ main#top>.wrap>.portfolio-stats .stat-link:focus-visible{outline:2px solid #4267
  main#top>.wrap>.portfolio-stats .stat-link .stat-arrow{font-size:11px;top:8px;right:7px}
 }
 @media(prefers-reduced-motion:reduce){main#top>.wrap>.portfolio-stats .stat-link{transition:none}}
+
+/* Mobile interests: progressively enhanced disclosure, open on desktop. */
+#work .interests .interests-toggle{display:none}
+@media(max-width:767px){
+  #work .interests[data-disclosure-ready]{margin-top:24px;padding-top:12px}
+  #work .interests[data-disclosure-ready] h3{margin:0;font-size:clamp(19px,5vw,25px)}
+  #work .interests[data-disclosure-ready] .interests-title{display:none}
+  #work .interests[data-disclosure-ready] .interests-toggle{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:48px;padding:8px 0;border:0;background:transparent;color:inherit;font:inherit;text-align:left;cursor:pointer}
+  #work .interests .interests-sign{display:grid;place-items:center;flex:0 0 32px;width:32px;height:32px;border:1px solid #a5b6bf;border-radius:4px;color:#426778;font:24px/1 Arial,sans-serif}
+  #work .interests[data-disclosure-ready] ul{margin-top:14px}
+  #work .interests[data-disclosure-ready] ul[hidden]{display:none}
+}

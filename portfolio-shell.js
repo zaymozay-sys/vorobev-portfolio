@@ -63,3 +63,21 @@
   if(document.body&&'MutationObserver'in window)new MutationObserver(schedule).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['hidden','open']});
   schedule();
 })();
+
+/* Preserve mobile disclosure choice while desktop always shows the list. */
+(()=>{
+ const block=document.querySelector('#work .interests'),button=block?.querySelector('.interests-toggle'),list=block?.querySelector('#professional-interests-list'),sign=button?.querySelector('.interests-sign');
+ if(!block||!button||!list||!sign)return;
+ const mobile=window.matchMedia('(max-width: 767px)');
+ let expanded=false;
+ function sync(){
+   const open=!mobile.matches||expanded;
+   list.hidden=!open;
+   button.setAttribute('aria-expanded',String(open));
+   sign.textContent=open?'−':'+';
+ }
+ block.dataset.disclosureReady='';
+ button.addEventListener('click',()=>{if(mobile.matches){expanded=!expanded;sync()}});
+ if(mobile.addEventListener)mobile.addEventListener('change',sync);else mobile.addListener(sync);
+ sync();
+})();
