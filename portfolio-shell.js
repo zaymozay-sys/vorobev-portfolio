@@ -81,3 +81,6 @@
  if(mobile.addEventListener)mobile.addEventListener('change',sync);else mobile.addListener(sync);
  sync();
 })();
+
+/* Non-blocking, one-time section entrance. Content remains visible without JS. */
+(()=>{if(!('IntersectionObserver'in window)||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;const observer=new IntersectionObserver(entries=>{for(const entry of entries){if(entry.isIntersecting){entry.target.classList.add('portfolio-enter');observer.unobserve(entry.target)}}},{threshold:.15});document.querySelectorAll('main#top>section .section-head').forEach(el=>observer.observe(el))})();

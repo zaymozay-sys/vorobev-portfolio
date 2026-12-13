@@ -554,3 +554,26 @@ main#top .home-all-media{display:inline-block;margin-top:18px}
 @media(max-width:1050px){main#top .home-selected-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:850px){main#top .home-media-mastheads{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){main#top .home-selected-grid{grid-template-columns:minmax(0,1fr);gap:10px}main#top .home-selected-copy{padding:12px;gap:5px}main#top .home-selected-copy h4{font-size:17px}}
+
+/* Editorial refresh: restrained surfaces, consistent actions and evidence hierarchy. */
+main#top>#about,main#top>#publications,main#top>#inventions,main#top>#gallery{background:#fff}
+main#top>#books,main#top>#work,main#top>#recognition,main#top>#press{background:#eef3f3}
+main#top>.wrap>.hero .actions .hero-press-link{border-color:#a9b8bb;white-space:normal;word-break:normal;overflow-wrap:normal}
+main#top :is(.button,.textlink,.stat-link,.home-media-mastheads a,.home-selected-link):focus-visible{outline:2px solid #426778;outline-offset:3px}
+main#top #contact .textlink:focus-visible{outline-color:#fff}
+main#top :is(.button,.home-media-mastheads a){border-radius:4px}
+main#top #books .book,main#top #inventions .innovation-card,main#top #recognition .achievement{background:#fff;border-top-color:#426778}
+main#top #recognition .recognition-honor{border-top:4px solid #426778;background:linear-gradient(180deg,#f8fafb,#fff 55%)}
+main#top #recognition .honor-content h3{color:#284857}
+main#top #inventions .patent-details,main#top #books .book-meta{background:#eef3f3;border-color:#d8e1e3}
+main#top #books .book-cover-link,main#top #inventions .patent-visual{background:#e8efef;border-radius:4px}
+@media(hover:hover) and (pointer:fine){
+ main#top .home-media-mastheads a:hover{background:#eef3f3;border-color:#78969a}
+ main#top .home-selected-link:hover .home-selected-more{text-decoration:underline;text-underline-offset:3px}
+}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+ main#top :is(.home-selected-card,#work .card,#publications .card,#books .book,#inventions .innovation-card,#recognition .achievement){transition:transform .18s ease,box-shadow .18s ease}
+ main#top :is(.home-selected-card,#work .card,#publications .card,#books .book,#inventions .innovation-card,#recognition .achievement):hover{transform:translateY(-2px);box-shadow:0 6px 18px #24374212}
+}
+@keyframes portfolio-enter{from{opacity:.9;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:no-preference){main#top .section-head.portfolio-enter{animation:portfolio-enter .28s ease-out both}}
