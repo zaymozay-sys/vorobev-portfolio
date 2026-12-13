@@ -534,3 +534,23 @@ main#top>.wrap>.portfolio-stats .stat-link:focus-visible{outline:2px solid #4267
 /* Visible heading for professional achievement metrics. */
 main#top>.wrap>.portfolio-stats-heading{margin:0 0 14px;padding:0;color:#284857;font:normal clamp(18px,2vw,24px)/1.3 Georgia,serif;letter-spacing:0;word-break:normal;overflow-wrap:normal;hyphens:none}
 @media(max-width:600px){main#top>.wrap>.portfolio-stats-heading{margin-bottom:12px;font-size:19px}}
+
+/* Editorial media mastheads: publisher names, not official logos. */
+main#top .home-media-sources{margin-top:24px;padding-top:20px;border-top:1px solid #d8e1e3}
+main#top .home-media-sources h3,main#top .home-selected-media h3{margin:0 0 14px;font:normal clamp(20px,2.2vw,28px)/1.3 Georgia,serif;color:#284857}
+main#top .home-media-mastheads{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+main#top .home-media-mastheads a{position:relative;display:flex;align-items:center;justify-content:center;min-height:76px;padding:13px 22px 13px 12px;border:1px solid #d8e1e3;border-radius:4px;background:#fff;color:#284857;text-align:center;text-decoration:none;font:600 clamp(14px,1.55vw,21px)/1.3 Georgia,serif;min-width:0}
+main#top .home-media-mastheads a span{position:absolute;top:7px;right:8px;font:13px Arial,sans-serif;color:#597580}
+main#top .home-selected-media{margin-top:26px}
+main#top .home-selected-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+main#top .home-selected-card{min-width:0;border:1px solid #d8e1e3;border-radius:5px;background:#fff}
+main#top .home-selected-link{display:flex;flex-direction:column;height:100%;text-decoration:none;color:inherit}
+main#top .home-selected-copy{display:flex;flex:1;flex-direction:column;gap:7px;padding:15px;min-width:0}
+main#top .home-selected-copy p{margin:0;font:12px/1.45 Arial,sans-serif;color:#526b76}
+main#top .home-selected-copy .home-selected-type{font-weight:600;color:#426778}
+main#top .home-selected-copy h4{margin:0 0 10px;font:normal clamp(17px,1.65vw,22px)/1.3 Georgia,serif;word-break:normal;overflow-wrap:normal}
+main#top .home-selected-more{margin-top:auto;color:#315e69;font:600 13px/1.4 Arial,sans-serif}
+main#top .home-all-media{display:inline-block;margin-top:18px}
+@media(max-width:1050px){main#top .home-selected-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:850px){main#top .home-media-mastheads{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){main#top .home-selected-grid{grid-template-columns:minmax(0,1fr);gap:10px}main#top .home-selected-copy{padding:12px;gap:5px}main#top .home-selected-copy h4{font-size:17px}}
