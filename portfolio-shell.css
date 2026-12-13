@@ -472,3 +472,16 @@ main#top #work .work-photo-fan .fan-center{left:50%;height:83%;width:34%;transfo
   .portfolio-header .shell-nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px 12px;padding:8px 0 12px}
   .portfolio-header .shell-nav a{min-height:44px;padding:8px 10px}
 }
+
+
+/* Typography: keep ordinary words intact; fit only when a word cannot fit. */
+:where(main,.portfolio-header,.portfolio-footer,dialog) :is(h1,h2,h3,h4,h5,h6,p,li,dt,dd,figcaption,a,button,label,span,strong,small,summary){
+  word-break:normal!important;
+  overflow-wrap:break-word!important;
+  hyphens:none!important;
+}
+main#top>.wrap>.hero .eyebrow{display:inline-block;max-width:100%;overflow-wrap:break-word!important;word-break:normal!important}
+main#top>.wrap>.hero .eyebrow::before{display:inline-block;vertical-align:middle;margin-right:10px}
+:where(main,dialog) :is(h1,h2,h3,h4,h5,h6,figcaption){text-wrap:balance}
+:where(main,dialog) :is(button,.button,.textlink){max-width:100%}
+.portfolio-header .shell-brand{max-width:100%;min-width:0}

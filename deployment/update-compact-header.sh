@@ -30,13 +30,18 @@ for f in portfolio-shell.css portfolio-shell.js; do
 done
 grep -Fq 'Compact desktop header:' "$tmp/portfolio-shell.css"
 grep -Fq '1279px' "$tmp/portfolio-shell.js"
+grep -Fq 'Typography: keep ordinary words intact' "$tmp/portfolio-shell.css"
+grep -Fq 'Use rendered word rectangles' "$tmp/portfolio-shell.js"
 # Refuse to overwrite unknown local CSS/JS modifications.
 for f in portfolio-shell.css portfolio-shell.js; do
   if cmp -s "$old/$f" "$tmp/$f"; then continue; fi
   curl -fsSL --max-time 30 "https://raw.githubusercontent.com/zaymozay-sys/vorobev-portfolio/76de330a747842b2db3d825373da3b2b4843460a/$f" -o "$tmp/old-$f"
   if ! cmp -s "$old/$f" "$tmp/old-$f"; then
     curl -fsSL --max-time 30 "https://raw.githubusercontent.com/zaymozay-sys/vorobev-portfolio/2e8943f86273b45d97736baf537e0f8451a3a63e/$f" -o "$tmp/old-$f"
-    cmp -s "$old/$f" "$tmp/old-$f" || { echo "Unexpected local changes in $f; not overwritten."; exit 1; }
+    if ! cmp -s "$old/$f" "$tmp/old-$f"; then
+      curl -fsSL --max-time 30 "https://raw.githubusercontent.com/zaymozay-sys/vorobev-portfolio/57e7655c1bceeecfa8258b71ba009296d4a9d220/$f" -o "$tmp/old-$f"
+      cmp -s "$old/$f" "$tmp/old-$f" || { echo "Unexpected local changes in $f; not overwritten."; exit 1; }
+    fi
   fi
 done
 new="$(mktemp -d "$base/releases/header-${rev:0:12}.XXXXXX")"
@@ -61,7 +66,7 @@ pages=['index.html','en.html','media.html','media-en.html','research.html','rese
 for name in pages:
     p=root/name
     text=p.read_text(encoding='utf-8')
-    result,n=re.subn(r"portfolio-shell\.(css|js)\?v=[^\x22\x27]+",r"portfolio-shell.\1?v=20261213-fit-header",text)
+    result,n=re.subn(r"portfolio-shell\.(css|js)\?v=[^\x22\x27]+",r"portfolio-shell.\1?v=20261213-word-fit",text)
     if n!=2: raise SystemExit(f"Unexpected stylesheet/script links in {name}")
     def reorder(m):
         a,b,c=m.groups()
