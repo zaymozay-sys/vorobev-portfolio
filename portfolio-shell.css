@@ -499,3 +499,22 @@ main#top > section#contact{padding-block-start:28px;scroll-margin-top:0}
   main#top > section[id],main#top > section#contact{padding-block-start:20px;scroll-margin-top:0}
   .portfolio-inner>main.wrap>.hero,.portfolio-inner>main.wrap>.intro{padding-top:20px}
 }
+
+/* Clickable professional statistics: four columns on desktop, two on smaller screens. */
+main#top>.wrap>.portfolio-stats{grid-template-columns:repeat(4,minmax(0,1fr))}
+main#top>.wrap>.portfolio-stats>div{padding:0;min-height:0;display:block}
+main#top>.wrap>.portfolio-stats .stat-link{position:relative;display:flex;flex-direction:column;justify-content:flex-start;box-sizing:border-box;height:100%;min-height:108px;padding:17px clamp(12px,1.5vw,22px);color:inherit;text-decoration:none;background:#fff;transition:background-color .15s}
+main#top>.wrap>.portfolio-stats .stat-link strong{font:normal clamp(27px,2.7vw,38px)/1.15 Georgia,serif;letter-spacing:-.025em;color:#284857;font-variant-numeric:lining-nums tabular-nums;white-space:nowrap}
+main#top>.wrap>.portfolio-stats .stat-link span:not(.stat-arrow){display:block;font:14px/1.45 Arial,sans-serif;color:#4f636d;margin-top:8px;overflow-wrap:normal!important;word-break:normal!important}
+main#top>.wrap>.portfolio-stats .stat-link .stat-arrow{position:absolute;top:10px;right:10px;font:14px/1 Arial,sans-serif;color:#78909a}
+main#top>.wrap>.portfolio-stats .stat-link:hover{background:#edf3f3}
+main#top>.wrap>.portfolio-stats .stat-link:focus-visible{outline:2px solid #426778;outline-offset:-3px;background:#edf3f3}
+#book-libraries{scroll-margin-top:24px}
+@media(max-width:1099px){main#top>.wrap>.portfolio-stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){
+ main#top>.wrap>.portfolio-stats .stat-link{padding:13px 10px;min-height:100px}
+ main#top>.wrap>.portfolio-stats .stat-link strong{font-size:clamp(23px,6.6vw,32px)}
+ main#top>.wrap>.portfolio-stats .stat-link span:not(.stat-arrow){font-size:12px}
+ main#top>.wrap>.portfolio-stats .stat-link .stat-arrow{font-size:11px;top:8px;right:7px}
+}
+@media(prefers-reduced-motion:reduce){main#top>.wrap>.portfolio-stats .stat-link{transition:none}}
