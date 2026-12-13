@@ -485,3 +485,17 @@ main#top>.wrap>.hero .eyebrow::before{display:inline-block;vertical-align:middle
 :where(main,dialog) :is(h1,h2,h3,h4,h5,h6,figcaption){text-wrap:balance}
 :where(main,dialog) :is(button,.button,.textlink){max-width:100%}
 .portfolio-header .shell-brand{max-width:100%;min-width:0}
+
+
+/* Compact section entry: the sticky header offset is already measured by shell JS. */
+main#top > section[id]{padding-block-start:28px;scroll-margin-top:0}
+main#top > section#contact{padding-block-start:28px;scroll-margin-top:0}
+.portfolio-inner>main.wrap>.hero,.portfolio-inner>main.wrap>.intro{padding-top:28px}
+@media(max-width:1024px){
+  main#top > section[id],main#top > section#contact{padding-block-start:24px}
+  .portfolio-inner>main.wrap>.hero,.portfolio-inner>main.wrap>.intro{padding-top:24px}
+}
+@media(max-width:600px){
+  main#top > section[id],main#top > section#contact{padding-block-start:20px;scroll-margin-top:0}
+  .portfolio-inner>main.wrap>.hero,.portfolio-inner>main.wrap>.intro{padding-top:20px}
+}

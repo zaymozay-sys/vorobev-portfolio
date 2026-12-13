@@ -32,6 +32,7 @@ grep -Fq 'Compact desktop header:' "$tmp/portfolio-shell.css"
 grep -Fq '1279px' "$tmp/portfolio-shell.js"
 grep -Fq 'Typography: keep ordinary words intact' "$tmp/portfolio-shell.css"
 grep -Fq 'Use rendered word rectangles' "$tmp/portfolio-shell.js"
+grep -Fq 'Compact section entry:' "$tmp/portfolio-shell.css"
 # Refuse to overwrite unknown local CSS/JS modifications.
 for f in portfolio-shell.css portfolio-shell.js; do
   if cmp -s "$old/$f" "$tmp/$f"; then continue; fi
@@ -40,7 +41,10 @@ for f in portfolio-shell.css portfolio-shell.js; do
     curl -fsSL --max-time 30 "https://raw.githubusercontent.com/zaymozay-sys/vorobev-portfolio/2e8943f86273b45d97736baf537e0f8451a3a63e/$f" -o "$tmp/old-$f"
     if ! cmp -s "$old/$f" "$tmp/old-$f"; then
       curl -fsSL --max-time 30 "https://raw.githubusercontent.com/zaymozay-sys/vorobev-portfolio/57e7655c1bceeecfa8258b71ba009296d4a9d220/$f" -o "$tmp/old-$f"
-      cmp -s "$old/$f" "$tmp/old-$f" || { echo "Unexpected local changes in $f; not overwritten."; exit 1; }
+      if ! cmp -s "$old/$f" "$tmp/old-$f"; then
+        curl -fsSL --max-time 30 "https://raw.githubusercontent.com/zaymozay-sys/vorobev-portfolio/7e61853bad9ccd634f42a010aed50df6410e0b55/$f" -o "$tmp/old-$f"
+        cmp -s "$old/$f" "$tmp/old-$f" || { echo "Unexpected local changes in $f; not overwritten."; exit 1; }
+      fi
     fi
   fi
 done
@@ -66,7 +70,7 @@ pages=['index.html','en.html','media.html','media-en.html','research.html','rese
 for name in pages:
     p=root/name
     text=p.read_text(encoding='utf-8')
-    result,n=re.subn(r"portfolio-shell\.(css|js)\?v=[^\x22\x27]+",r"portfolio-shell.\1?v=20261213-word-fit",text)
+    result,n=re.subn(r"portfolio-shell\.(css|js)\?v=[^\x22\x27]+",r"portfolio-shell.\1?v=20261213-section-spacing",text)
     if n!=2: raise SystemExit(f"Unexpected stylesheet/script links in {name}")
     def reorder(m):
         a,b,c=m.groups()
@@ -87,5 +91,5 @@ for f in index.html en.html portfolio-shell.css portfolio-shell.js; do
   curl --noproxy '*' -fsS --max-time 15 --resolve asvorobev.ru:443:194.147.114.248 "$url" -o "$tmp/check"
   cmp "$tmp/check" "$new/$f"
 done
-echo "PORTFOLIO HEADER OK: $rev"
+echo "PORTFOLIO SPACING OK: $rev"
 echo "Previous release preserved: $old"
